@@ -1,0 +1,35 @@
+\subsection{Entiteti i veze}
+
+Sistem čuva sledeće entitete:
+\begin{itemize}
+    \item \textbf{Student} -- student fakulteta. Može da bude birač, kandidat na izbornoj listi ili oba.
+    \item \textbf{Korisnik} -- nalog za prijavljivanje u sistem, sa ulogom administratora, studenta ili člana izborne komisije. Nalog studenta je povezan sa njegovim podacima o studiranju.
+    \item \textbf{Izbori} -- jedni studentski izbori, sa nazivom i periodom glasanja.
+    \item \textbf{Birački spisak} -- studenti koji imaju pravo glasa na određenim izborima i informacija da li su glasali.
+    \item \textbf{Izborna lista} -- lista koja učestvuje na određenim izborima.
+    \item \textbf{Kandidat} -- student koji se nalazi na izbornoj listi, sa rednim brojem na listi.
+    \item \textbf{Glas} -- jedan anonimni glas za izbornu listu.
+    \item \textbf{Obaveštenje} -- objava izborne komisije o rezultatima ili o ponavljanju izbora.
+\end{itemize}
+
+Između entiteta postoje sledeće veze:
+\begin{itemize}
+    \item \textbf{Student -- Izbori (N:M)} preko biračkog spiska. Jedan student može da bude na biračkim spiskovima više izbora, a jedni izbori imaju jedan birački spisak sa više studenata.
+    \item \textbf{Izbori -- Izborna lista (1:N)}. Izborna lista pripada tačno jednim izborima.
+    \item \textbf{Izborna lista -- Kandidat (1:N)}. Lista ima najmanje jednog kandidata, nosioca liste.
+    \item \textbf{Student -- Kandidat (1:N)}. Kandidat je uvek tačno jedan student, a isti student može da bude kandidat na različitim izborima.
+    \item \textbf{Izborna lista -- Glas (1:N)}. Glas se daje tačno jednoj listi.
+    \item \textbf{Izbori -- Obaveštenje (1:N)}. Obaveštenje se odnosi na tačno jedne izbore.
+    \item \textbf{Student -- Korisnik (1:1, opciono)}. Nalog studenta je povezan sa tačno jednim studentom, dok nalozi administratora i članova komisije nisu povezani sa studentom.
+\end{itemize}
+
+\subsection{ER dijagram}
+
+ER dijagram (slika \ref{fig:er_dijagram}) prikazan je u notaciji „vranine noge“ (\textit{crow's foot}). Uz svaki entitet navedeni su atributi, njihovi tipovi i ključevi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{er_dijagram.png}
+    \caption{ER dijagram baze podataka}
+    \label{fig:er_dijagram}
+\end{figure}
