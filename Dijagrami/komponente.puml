@@ -1,0 +1,60 @@
+@startuml komponente
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam dpi 180
+left to right direction
+skinparam component {
+  BackgroundColor #DAE8FC
+  BorderColor #6C8EBF
+}
+skinparam database {
+  BackgroundColor #D5E8D4
+  BorderColor #82B366
+}
+skinparam package {
+  BorderColor #444444
+}
+
+component "Korisnički interfejs" as UI
+
+component "Komponenta za\nprijavljivanje" as Prijava
+
+package "Komponenta za administraciju" {
+  component "Upravljanje\nizborima" as UIzbori
+  component "Upravljanje\nbiračkim spiskom" as USpisak
+  component "Upravljanje\nizbornim listama" as UListe
+}
+
+package "Komponenta za studente" {
+  component "Pregled izbora\ni rezultata" as Pregled
+  component "Elektronsko\nglasanje" as Glasanje
+}
+
+package "Komponenta izborne komisije" {
+  component "Praćenje\nizlaznosti" as Izlaznost
+  component "Objavljivanje rezultata\ni obaveštenja" as Objava
+}
+
+database "Baza podataka" as BP
+
+UI --> Prijava
+UI --> UIzbori
+UI --> USpisak
+UI --> UListe
+UI --> Pregled
+UI --> Glasanje
+UI --> Izlaznost
+UI --> Objava
+
+Prijava --> BP
+UIzbori --> BP
+USpisak --> BP
+UListe --> BP
+Pregled --> BP
+Glasanje --> BP
+Izlaznost --> BP
+Objava --> BP
+
+@enduml
