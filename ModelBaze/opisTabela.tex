@@ -1,0 +1,66 @@
+\subsection{Opis tabela}
+
+\newcommand{\tabelaBaze}[3]{%
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.5cm}|p{2.9cm}|p{7.6cm}|}
+        \hline
+        \textbf{Atribut} & \textbf{Tip} & \textbf{Opis i ograničenja} \\
+        \hline
+        #3
+    \end{tabular}
+    \caption{#1}
+    \label{tab:#2}
+\end{table}}
+
+\tabelaBaze{Tabela \texttt{Student}}{student}{%
+    indeks & VARCHAR(20) & Broj indeksa, primarni ključ (npr. \texttt{2022/0123}). \\ \hline
+    ime & VARCHAR(50) & Obavezno. \\ \hline
+    prezime & VARCHAR(50) & Obavezno. \\ \hline
+    studijski\_program & VARCHAR(100) & Obavezno. \\ \hline
+    godina\_studija & INT & Obavezno, veće od 0. \\ \hline
+    status & ENUM & \textit{aktivan}, \textit{diplomirao}, \textit{ispisao se}, \textit{zamrznuta godina}. Pravo glasa imaju samo aktivni studenti. \\ \hline}
+
+\tabelaBaze{Tabela \texttt{Korisnik}}{korisnik}{%
+    id\_korisnika & INT & Primarni ključ. \\ \hline
+    korisnicko\_ime & VARCHAR(50) & Jedinstveno. Za studente je to broj indeksa. \\ \hline
+    lozinka\_hash & VARCHAR(255) & Heš lozinke; lozinka se ne čuva u izvornom obliku. \\ \hline
+    uloga & ENUM & \textit{administrator}, \textit{student}, \textit{komisija}. \\ \hline
+    indeks & VARCHAR(20) & Strani ključ ka \texttt{Student}, jedinstven. Popunjen samo kada je uloga \textit{student}. \\ \hline}
+
+\tabelaBaze{Tabela \texttt{Izbori}}{izbori}{%
+    id\_izbora & INT & Primarni ključ. \\ \hline
+    naziv & VARCHAR(100) & Obavezno. \\ \hline
+    datum\_pocetka & DATETIME & Datum i vreme početka glasanja. \\ \hline
+    datum\_kraja & DATETIME & Datum i vreme kraja glasanja; mora biti posle početka. \\ \hline
+    status & ENUM & \textit{predstojeći}, \textit{aktivni}, \textit{završeni}, \textit{objavljeni rezultati}, \textit{za ponavljanje}. \\ \hline}
+
+\tabelaBaze{Tabela \texttt{BirackiSpisak}}{biracki_spisak}{%
+    id\_izbora & INT & Deo primarnog ključa, strani ključ ka \texttt{Izbori}. \\ \hline
+    indeks & VARCHAR(20) & Deo primarnog ključa, strani ključ ka \texttt{Student}. \\ \hline
+    status\_glasanja & ENUM & \textit{nije glasao} (podrazumevano) ili \textit{glasao}. \\ \hline}
+
+\tabelaBaze{Tabela \texttt{IzbornaLista}}{izborna_lista}{%
+    id\_liste & INT & Primarni ključ. \\ \hline
+    id\_izbora & INT & Strani ključ ka \texttt{Izbori}. \\ \hline
+    naziv & VARCHAR(100) & Jedinstven u okviru istih izbora: \texttt{UNIQUE(id\_izbora, naziv)}. \\ \hline
+    opis\_programa & TEXT & Kratak opis programa liste. \\ \hline}
+
+\tabelaBaze{Tabela \texttt{Kandidat}}{kandidat}{%
+    id\_kandidata & INT & Primarni ključ. \\ \hline
+    id\_liste & INT & Strani ključ ka \texttt{IzbornaLista}. \\ \hline
+    id\_izbora & INT & Izbori kojima lista pripada. Par \texttt{(id\_liste, id\_izbora)} je strani ključ ka \texttt{IzbornaLista}, pa vrednost uvek odgovara izborima liste. \\ \hline
+    indeks & VARCHAR(20) & Strani ključ ka \texttt{Student}. \\ \hline
+    redni\_broj & INT & Redni broj na listi, \texttt{UNIQUE(id\_liste, redni\_broj)}. Kandidat sa rednim brojem 1 je nosilac liste. \\ \hline}
+
+\tabelaBaze{Tabela \texttt{Glas}}{glas}{%
+    id\_glasa & INT & Primarni ključ. \\ \hline
+    id\_liste & INT & Strani ključ ka \texttt{IzbornaLista}. \\ \hline}
+
+\tabelaBaze{Tabela \texttt{Obavestenje}}{obavestenje}{%
+    id\_obavestenja & INT & Primarni ključ. \\ \hline
+    id\_izbora & INT & Strani ključ ka \texttt{Izbori}. \\ \hline
+    tekst & TEXT & Sadržaj obaveštenja. \\ \hline
+    datum\_objave & DATETIME & Vreme objavljivanja. \\ \hline
+    tip & ENUM & \textit{objavljeni rezultati} ili \textit{ponavljanje izbora}. \\ \hline}
