@@ -1,0 +1,12 @@
+\subsection{Moduli aplikativnog sloja}
+
+Aplikativni sloj je podeljen na pet modula. Svaki modul je zadužen za jednu grupu funkcionalnosti i pokriva određene slučajeve upotrebe:
+\begin{itemize}
+    \item \textbf{Autentifikacija i ovlašćenja} -- prijavljivanje korisnika i provera da li korisnik sa datom ulogom sme da izvrši traženu akciju. Ovaj modul obezbeđuje preduslov \textit{Korisnik je prijavljen u sistem}, koji imaju svi slučajevi upotrebe.
+    \item \textbf{Upravljanje izborima} -- kreiranje izbora i upravljanje biračkim spiskom i izbornim listama. Pokriva slučajeve upotrebe \textit{Kreiranje izbora}, \textit{Upravljanje biračkim spiskom}, \textit{Upravljanje izbornim listama} i \textit{Pregled informacija o izborima}.
+    \item \textbf{Modul za glasanje} -- provera prava glasa, anonimno evidentiranje glasa i beleženje da je student glasao. Pokriva slučaj upotrebe \textit{Elektronsko glasanje}.
+    \item \textbf{Obrada rezultata i izlaznost} -- računanje izlaznosti tokom glasanja i prebrojavanje glasova nakon njegovog završetka. Pokriva slučajeve upotrebe \textit{Praćenje izlaznosti} i \textit{Pregled rezultata}, za studente i za izbornu komisiju.
+    \item \textbf{Upravljanje obaveštenjima} -- objavljivanje rezultata i obaveštenja o ponavljanju izbora. Pokriva slučajeve upotrebe \textit{Objavljivanje rezultata} i \textit{Objavljivanje obaveštenja o ponavljanju izbora}.
+\end{itemize}
+
+Svi moduli pristupaju bazi podataka, a modul za glasanje jedini upisuje glasove. Zahvaljujući tome, pravila o tajnosti glasanja primenjuju se na jednom mestu.
