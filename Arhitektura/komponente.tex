@@ -1,0 +1,18 @@
+\subsection{Komponente sistema}
+
+Dijagram komponenti (slika \ref{fig:komponente}) prikazuje kako je sistem podeljen prema korisnicima. Korisnički interfejs koristi komponentu za prijavljivanje i po jednu grupu komponenti za svakog aktera:
+\begin{itemize}
+    \item \textbf{komponenta za administraciju}, sa delovima za upravljanje izborima, biračkim spiskom i izbornim listama;
+    \item \textbf{komponenta za studente}, sa delovima za pregled izbora i rezultata i za elektronsko glasanje;
+    \item \textbf{komponenta izborne komisije}, sa delovima za praćenje izlaznosti i za objavljivanje rezultata i obaveštenja.
+\end{itemize}
+Sve komponente čitaju i upisuju podatke u zajedničku bazu podataka, preko aplikativnog sloja.
+
+Podela komponenti prati podelu slučajeva upotrebe po akterima, pa svaki slučaj upotrebe pripada tačno jednoj komponenti.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{komponente.png}
+    \caption{Dijagram komponenti sistema}
+    \label{fig:komponente}
+\end{figure}

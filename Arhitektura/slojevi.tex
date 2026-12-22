@@ -1,0 +1,16 @@
+\subsection{Slojevi sistema}
+
+Raspored slojeva prikazan je na slici \ref{fig:arhitektura}.
+
+\begin{itemize}
+    \item \textbf{Prezentacioni sloj} je veb aplikacija kojoj sva tri aktera (administrator, student i izborna komisija) pristupaju preko veb pregledača. Nakon prijavljivanja, svaki korisnik vidi samo funkcionalnosti koje odgovaraju njegovoj ulozi.
+    \item \textbf{Aplikativni sloj} čini aplikacioni server, koji prima zahteve preko protokola HTTPS i prosleđuje ih odgovarajućem modulu. Moduli su opisani u nastavku.
+    \item \textbf{Sloj podataka} je relaciona baza podataka opisana u poglavlju o modelu baze podataka.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{arhitektura.png}
+    \caption{Dijagram arhitekture sistema}
+    \label{fig:arhitektura}
+\end{figure}

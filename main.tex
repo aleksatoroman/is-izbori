@@ -200,16 +200,38 @@ U nastavku su detaljno opisani slučajevi upotrebe, grupisani po akterima, zajed
 \section{BPMN dijagrami}
 \input{bpmn}
 
+% ====================== MODEL BAZE PODATAKA ======================
+\newpage
+\section{Model baze podataka}
+
+Model podataka opisuje entitete koje sistem čuva, njihove atribute i veze među njima. Model je izveden iz slučajeva upotrebe: svaki podatak koji se u njima unosi, prikazuje ili proverava ima svoje mesto u bazi.
+
+\input{ModelBaze/erModel}
+\input{ModelBaze/opisTabela}
+\input{ModelBaze/pravilaIntegriteta}
+
+% ====================== ARHITEKTURA SISTEMA ======================
+\newpage
+\section{Arhitektura sistema}
+
+Sistem je zamišljen kao veb aplikacija sa troslojnom arhitekturom: prezentacioni sloj, aplikativni sloj i sloj podataka. Svaki sloj komunicira samo sa susednim slojem, pa korisnički interfejs nikada ne pristupa bazi podataka direktno.
+
+\input{Arhitektura/slojevi}
+\input{Arhitektura/moduli}
+\input{Arhitektura/komponente}
+
+% ===================== KORISNIČKI INTERFEJS ======================
+\newpage
+\section{Korisnički interfejs}
+
+U ovom poglavlju date su skice osnovnih ekrana sistema: ekran za prijavljivanje i po jedan glavni ekran za svakog aktera. Skice prikazuju raspored elemenata i tok rada, a ne konačan izgled aplikacije.
+
+\input{Interfejs/prijava}
+\input{Interfejs/administrator}
+\input{Interfejs/student}
+\input{Interfejs/komisija}
+
 % ================= POGLAVLJA ZA NAREDNE ITERACIJE ================
-% \section{Model baze podataka}
-% \input{ModelBaze}
-%
-% \section{Arhitektura sistema}
-% \input{arhitekturaSistema}
-%
-% \section{Korisnički interfejs}
-% \input{interfejs}
-%
 % \section{Zaključak}
 % \input{zakljucak}
 

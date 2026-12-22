@@ -1,0 +1,58 @@
+@startuml arhitektura
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam dpi 180
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #444444
+}
+skinparam component {
+  BackgroundColor #DAE8FC
+  BorderColor #6C8EBF
+}
+skinparam database {
+  BackgroundColor #D5E8D4
+  BorderColor #82B366
+}
+
+actor "Administrator" as Admin
+actor "Student" as Student
+actor "Izborna komisija" as Komisija
+
+rectangle "Prezentacioni sloj" as PS {
+  component "Veb aplikacija" as Veb
+}
+
+rectangle "Aplikativni sloj" as AS {
+  component "Aplikacioni server" as Server
+  component "Autentifikacija\ni ovlašćenja" as Auth
+  component "Upravljanje\nizborima" as Izbori
+  component "Modul za\nglasanje" as Glasanje
+  component "Obrada rezultata\ni izlaznost" as Rezultati
+  component "Upravljanje\nobaveštenjima" as Obav
+}
+
+
+database "Sloj podataka:\nbaza podataka" as BP
+
+Admin --> Veb
+Student --> Veb
+Komisija --> Veb
+
+Veb --> Server : HTTPS
+
+Server --> Auth
+Server --> Izbori
+Server --> Glasanje
+Server --> Rezultati
+Server --> Obav
+
+Auth --> BP
+Izbori --> BP
+Glasanje --> BP
+Rezultati --> BP
+Obav --> BP
+
+@enduml

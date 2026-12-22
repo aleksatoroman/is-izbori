@@ -1,0 +1,91 @@
+@startuml er_dijagram
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam dpi 180
+skinparam linetype ortho
+hide circle
+skinparam class {
+  BackgroundColor #DAE8FC
+  BorderColor #6C8EBF
+  HeaderBackgroundColor #B7CFEF
+}
+
+entity "Student" as student {
+  * indeks : VARCHAR(20) <<PK>>
+  --
+  * ime : VARCHAR(50)
+  * prezime : VARCHAR(50)
+  * studijski_program : VARCHAR(100)
+  * godina_studija : INT
+  * status : ENUM
+}
+
+entity "Korisnik" as korisnik {
+  * id_korisnika : INT <<PK>>
+  --
+  * korisnicko_ime : VARCHAR(50) <<UQ>>
+  * lozinka_hash : VARCHAR(255)
+  * uloga : ENUM
+  indeks : VARCHAR(20) <<FK, UQ>>
+}
+
+entity "Izbori" as izbori {
+  * id_izbora : INT <<PK>>
+  --
+  * naziv : VARCHAR(100)
+  * datum_pocetka : DATETIME
+  * datum_kraja : DATETIME
+  * status : ENUM
+}
+
+entity "BirackiSpisak" as spisak {
+  * id_izbora : INT <<PK, FK>>
+  * indeks : VARCHAR(20) <<PK, FK>>
+  --
+  * status_glasanja : ENUM
+}
+
+entity "IzbornaLista" as lista {
+  * id_liste : INT <<PK>>
+  --
+  * id_izbora : INT <<FK>>
+  * naziv : VARCHAR(100)
+  * opis_programa : TEXT
+}
+
+entity "Kandidat" as kandidat {
+  * id_kandidata : INT <<PK>>
+  --
+  * id_liste : INT <<FK>>
+  * id_izbora : INT <<FK>>
+  * indeks : VARCHAR(20) <<FK>>
+  * redni_broj : INT
+}
+
+entity "Glas" as glas {
+  * id_glasa : INT <<PK>>
+  --
+  * id_liste : INT <<FK>>
+}
+
+entity "Obavestenje" as obavestenje {
+  * id_obavestenja : INT <<PK>>
+  --
+  * id_izbora : INT <<FK>>
+  * tekst : TEXT
+  * datum_objave : DATETIME
+  * tip : ENUM
+}
+
+student ||--o{ spisak : "nalazi se na"
+izbori ||--o{ spisak : "ima"
+izbori ||--o{ lista : "učestvuje"
+lista ||--|{ kandidat : "sadrži"
+student ||--o{ kandidat : "kandiduje se"
+lista ||--o{ glas : "dobija"
+izbori ||--o{ obavestenje : "odnosi se na"
+student |o--o| korisnik : "ima nalog"
+
+@enduml

@@ -1,0 +1,9 @@
+\subsection{Pravila integriteta}
+
+\begin{itemize}
+    \item \textbf{Jedan student se na biračkom spisku istih izbora nalazi samo jednom.} To obezbeđuje složeni primarni ključ \texttt{(id\_izbora, indeks)} tabele \texttt{BirackiSpisak}, pa posebna kolona \texttt{id\_spiska} nije potrebna.
+    \item \textbf{Jedan student može da bude kandidat samo na jednoj listi istih izbora.} Ograničenje \texttt{UNIQUE(id\_liste, indeks)} nije dovoljno, jer bi dozvolilo da isti student bude na dve različite liste. Zato tabela \texttt{Kandidat} sadrži i \texttt{id\_izbora} i ima ograničenje \texttt{UNIQUE(id\_izbora, indeks)}.
+    \item \textbf{Tajnost glasanja.} Tabela \texttt{Glas} ne sadrži broj indeksa ni vreme glasanja, pa glas ne može da se poveže sa studentom. Da je student glasao, beleži se samo u tabeli \texttt{BirackiSpisak}. Upis glasa i promena statusa glasanja izvršavaju se u istoj transakciji, tako da se ne može desiti da je glas upisan, a status nije promenjen, ili obrnuto.
+    \item \textbf{Rezultati i izlaznost se ne čuvaju posebno, već se računaju.} Broj studenata sa pravom glasa je broj redova biračkog spiska za izbore, broj studenata koji su glasali je broj redova sa statusom \textit{glasao}, a broj glasova liste je broj redova tabele \texttt{Glas} za tu listu.
+    \item \textbf{Pravila koja zavise od više redova} proverava aplikativni sloj, jer ih nije moguće izraziti ograničenjima tabela: izbori mogu da počnu tek kada imaju birački spisak i najmanje dve izborne liste, a birački spisak i izborne liste ne mogu da se menjaju posle početka glasanja.
+\end{itemize}

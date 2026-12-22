@@ -15,6 +15,9 @@ main.tex                          # glavni dokument (uvod, ciljevi, akteri, slu�
 main.pdf                          # prevedena tekuća verzija
 dfd.tex                           # dijagrami toka podataka
 bpmn.tex                          # BPMN dijagrami
+ModelBaze/                        # model baze podataka (ER dijagram, opis tabela, pravila integriteta)
+Arhitektura/                      # arhitektura sistema (slojevi, moduli, komponente)
+Interfejs/                        # skice korisničkog interfejsa, po jedan fajl za svaki ekran
 SlucajeviUpotrebe/                # opis svakog slučaja upotrebe u posebnom .tex fajlu
 Dijagrami/                        # izvorni fajlovi dijagrama (.puml, .bpmn, .drawio)
 Slike/                            # izvezene slike dijagrama (.png) koje se ubacuju u dokument
@@ -33,9 +36,11 @@ tectonic main.tex   # alternativa, sam preuzima potrebne pakete
 
 | Vrsta dijagrama | Izvor | Alat |
 |---|---|---|
-| Slučajevi upotrebe, aktivnosti, sekvence, DFD | `Dijagrami/*.puml` | [PlantUML](https://plantuml.com/) (npr. ekstenzija za VS Code) |
+| Slučajevi upotrebe, aktivnosti, sekvence, DFD, ER, arhitektura, komponente | `Dijagrami/*.puml` | [PlantUML](https://plantuml.com/) (npr. ekstenzija za VS Code) |
 | BPMN | `Dijagrami/*.bpmn` | [bpmn.io](https://demo.bpmn.io/) ili Camunda Modeler |
 | Aktivnosti (prva iteracija) | `Dijagrami/*.drawio` | [diagrams.net](https://app.diagrams.net/) |
+
+Skice korisničkog interfejsa (`Slike/ui_*.jpg`) nemaju poseban izvorni fajl.
 
 Nakon izmene, dijagram treba ponovo izvesti kao PNG u folder `Slike/`, pod istim imenom. PlantUML dijagrami se izvoze komandom:
 
